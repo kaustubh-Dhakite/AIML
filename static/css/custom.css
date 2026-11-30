@@ -1,0 +1,162 @@
+/*
+ * custom.css — ChargeMap AI
+ * Only styles that Tailwind utility classes cannot express directly.
+ */
+
+/* -------------------------------------------------------------------------
+   Range input
+   ------------------------------------------------------------------------- */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: #E5E5E5;
+  height: 2px;
+  border-radius: 1px;
+}
+
+input[type="range"]::-moz-range-track {
+  background: #E5E5E5;
+  height: 2px;
+  border-radius: 1px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #111111;
+  border-radius: 50%;
+  border: none;
+  margin-top: -7px;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #111111;
+  border-radius: 50%;
+  border: none;
+}
+
+/* -------------------------------------------------------------------------
+   File input — hidden (label acts as the click target)
+   ------------------------------------------------------------------------- */
+input[type="file"] {
+  display: none;
+}
+
+/* -------------------------------------------------------------------------
+   Leaflet popup overrides
+   ------------------------------------------------------------------------- */
+.leaflet-popup-content-wrapper {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  border: 1px solid #E5E5E5 !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px !important;
+}
+
+.leaflet-popup-tip-container {
+  display: none !important;
+}
+
+/* Keep cluster marker circles clean */
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+  background: none !important;
+}
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+  background: none !important;
+}
+
+/* -------------------------------------------------------------------------
+   Minimal scrollbar
+   ------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E5E5E5;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D1D5DB;
+}
+
+/* -------------------------------------------------------------------------
+   Sidebar nav — left-border active indicator
+   ------------------------------------------------------------------------- */
+.nav-item {
+  display: block;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #6B7280;
+  border-left: 2px solid transparent;
+  text-decoration: none;
+}
+
+.nav-item:hover {
+  color: #111111;
+  background-color: #F9FAFB;
+  border-left-color: #D1D5DB;
+}
+
+.nav-item.active {
+  color: #111111;
+  font-weight: 500;
+  background-color: #F3F4F6;
+  border-left-color: #111111;
+}
+
+/* Legacy fallback class kept for compatibility */
+.nav-active {
+  font-weight: 500;
+  color: #111111;
+  background-color: #F3F4F6;
+}
+
+/* -------------------------------------------------------------------------
+   Details/summary chevron rotation
+   ------------------------------------------------------------------------- */
+details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+details summary svg {
+  transition: transform 0.15s ease;
+}
+
+/* -------------------------------------------------------------------------
+   Ensure the gauge canvas fills its container
+   ------------------------------------------------------------------------- */
+#gaugeChart {
+  display: block;
+  width: 100% !important;
+}
+
+/* -------------------------------------------------------------------------
+   Fix 4: Toast notification — show state
+   ------------------------------------------------------------------------- */
+#toast.show {
+  opacity: 1 !important;
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChargeMap AI</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}" type="image/png" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            available: '#16A34A',
+            moderate:  '#D97706',
+            congested: '#DC2626',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Leaflet MarkerCluster CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Leaflet MarkerCluster JS -->
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}" />
+</head>
+<body class="bg-white text-gray-900 font-sans">
+
+  <div class="flex h-screen overflow-hidden">
+
+    <!-- ------------------------------------------------------------------ -->
+    <!-- SIDEBAR                                                              -->
+    <!-- ------------------------------------------------------------------ -->
+    <aside class="w-[220px] flex-shrink-0 bg-white border-r border-gray-200 flex flex-col">
+
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 px-5 py-5">
+        <img src="{{ url_for('static', filename='images/logo.png') }}"
+             alt="ChargeMap AI"
+             class="h-7 w-auto object-contain">
+        <span class="text-xs tracking-widest text-gray-400 uppercase font-medium">ChargeMap AI</span>
+      </div>
+
+      <div class="border-t border-gray-200 mx-4"></div>
+
+      <!-- Navigation -->
+      <nav class="py-2 flex-1">
+        <ul>
+          <li>
+            <a href="/" class="nav-item {% if current_page == 'dashboard' %}active{% endif %}">
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="/map" class="nav-item {% if current_page == 'map' %}active{% endif %}">
+              Map Explorer
+            </a>
+          </li>
+          <li>
+            <a href="/predict" class="nav-item {% if current_page == 'predict' %}active{% endif %}">
+              Predict
+            </a>
+          </li>
+          <li>
+            <a href="/analysis" class="nav-item {% if current_page == 'analysis' %}active{% endif %}">
+              Analysis
+            </a>
+          </li>
+          <li>
+            <a href="/about" class="nav-item {% if current_page == 'about' %}active{% endif %}">
+              About
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Quick Stats -->
+      <div class="px-4 pb-5">
+        <div class="border-t border-gray-200 mb-3"></div>
+        <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Quick Stats</p>
+        <dl class="space-y-1">
+          <div class="flex justify-between items-center py-1">
+            <dt class="text-xs text-gray-400">Avg Occupancy</dt>
+            <dd class="text-xs font-medium text-gray-900" id="sb-avg-occ">—</dd>
+          </div>
+          <div class="flex justify-between items-center py-1">
+            <dt class="text-xs text-gray-400">Peak Hour</dt>
+            <dd class="text-xs font-medium text-gray-900" id="sb-peak-hour">—</dd>
+          </div>
+          <div class="flex justify-between items-center py-1">
+            <dt class="text-xs text-gray-400">Busiest Zone</dt>
+            <dd class="text-xs font-medium text-gray-900" id="sb-busiest-zone">—</dd>
+          </div>
+        </dl>
+
+        <div class="border-t border-gray-200 mt-3 mb-3"></div>
+        <p class="text-xs text-gray-300 leading-relaxed">
+          UrbanEV Dataset<br>
+          Shenzhen, China<br>
+          AIML Mini Project
+        </p>
+      </div>
+    </aside>
+
+    <!-- ------------------------------------------------------------------ -->
+    <!-- MAIN CONTENT                                                         -->
+    <!-- ------------------------------------------------------------------ -->
+    <main class="flex-1 overflow-y-auto">
+      {% block content %}{% endblock %}
+    </main>
+
+  </div><!-- /flex h-screen -->
+
+  <!-- Sidebar stats loader (runs on every page) -->
+  <script>
+    (async function () {
+      try {
+        const res = await fetch('/api/stats');
+        if (!res.ok) return;
+        const d = await res.json();
+        document.getElementById('sb-avg-occ').textContent =
+          (d.avg_occupancy * 100).toFixed(1) + '%';
+        document.getElementById('sb-peak-hour').textContent =
+          d.peak_hour + ':00';
+        document.getElementById('sb-busiest-zone').textContent =
+          'Zone ' + d.busiest_zone;
+      } catch (_) { /* silently ignore */ }
+    })();
+  </script>
+
+  {% block scripts %}{% endblock %}
+
+  <!-- Fix 4: Toast notification -->
+  <div id="toast" style="
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #111111;
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: opacity 0.2s ease;
+  ">
+    Prediction complete
+  </div>
+
+</body>
+</html>

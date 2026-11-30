@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-8 max-w-6xl mx-auto">
+
+  <!-- Header -->
+  <h1 style="font-size:1.5rem; font-weight:700; letter-spacing:-0.03em; color:#0A0A0A; line-height:1.2; margin-bottom:4px;">Data Analysis</h1>
+  <p class="text-gray-500 text-sm mb-6">Statistical exploration of the UrbanEV dataset</p>
+  <hr class="border-t border-gray-200 mb-6" />
+
+  <!-- Tab navigation -->
+  <div class="flex border-b border-gray-200 mb-6" role="tablist">
+    <button role="tab" data-tab="trends"
+            class="tab-btn text-gray-900 font-medium text-sm px-4 pb-3 border-b-2 border-gray-900">
+      Occupancy Trends
+    </button>
+    <button role="tab" data-tab="zones"
+            class="tab-btn text-gray-400 text-sm px-4 pb-3 border-b-2 border-transparent hover:text-gray-600">
+      Zone Analysis
+    </button>
+    <button role="tab" data-tab="chargers"
+            class="tab-btn text-gray-400 text-sm px-4 pb-3 border-b-2 border-transparent hover:text-gray-600">
+      Charger Breakdown
+    </button>
+    <button role="tab" data-tab="time"
+            class="tab-btn text-gray-400 text-sm px-4 pb-3 border-b-2 border-transparent hover:text-gray-600">
+      Time Patterns
+    </button>
+  </div>
+
+  <!-- Tab: Occupancy Trends -->
+  <section id="tab-trends" role="tabpanel">
+
+    <div class="flex items-center gap-3 mb-3">
+      <span class="text-xs uppercase tracking-widest text-gray-400 font-medium">Occupancy Over Time</span>
+      <div class="flex-1 border-t border-gray-100"></div>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+      <canvas id="occupancyLine" height="130"></canvas>
+    </div>
+
+    <div class="flex items-center gap-3 mb-3">
+      <span class="text-xs uppercase tracking-widest text-gray-400 font-medium">Status Distribution Over Time</span>
+      <div class="flex-1 border-t border-gray-100"></div>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+      <canvas id="statusArea" height="130"></canvas>
+    </div>
+
+  </section>
+
+  <!-- Tab: Zone Analysis -->
+  <section id="tab-zones" role="tabpanel" class="hidden">
+
+    <div class="flex items-center gap-3 mb-3">
+      <span class="text-xs uppercase tracking-widest text-gray-400 font-medium">Zone Overview</span>
+      <div class="flex-1 border-t border-gray-100"></div>
+    </div>
+    <div class="border border-gray-200 rounded-lg overflow-hidden mb-6">
+      <div id="zoneMap" style="height: 360px;"></div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-6">
+      <div class="bg-white border border-gray-200 rounded-lg p-6">
+        <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Top 10 Busiest Zones</p>
+        <canvas id="busiestZones"></canvas>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-lg p-6">
+        <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Top 10 Available Zones</p>
+        <canvas id="availableZones"></canvas>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Tab: Charger Breakdown -->
+  <section id="tab-chargers" role="tabpanel" class="hidden">
+
+    <div class="grid grid-cols-3 gap-6 mb-6">
+      <div class="bg-white border border-gray-200 rounded-lg p-6">
+        <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Station Type Split</p>
+        <canvas id="chargerDonut"></canvas>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-lg p-6">
+        <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Fast Chargers vs Occupancy</p>
+        <canvas id="chargerScatter"></canvas>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-lg p-6">
+        <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Occupancy by Category</p>
+        <canvas id="chargerCategory"></canvas>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Tab: Time Patterns -->
+  <section id="tab-time" role="tabpanel" class="hidden">
+
+    <div class="flex items-center gap-3 mb-3">
+      <span class="text-xs uppercase tracking-widest text-gray-400 font-medium">Congestion Heatmap — Hour vs Day</span>
+      <div class="flex-1 border-t border-gray-100"></div>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+      <canvas id="congestionHeatmap"></canvas>
+    </div>
+
+    <div class="flex items-center gap-3 mb-3">
+      <span class="text-xs uppercase tracking-widest text-gray-400 font-medium">Hourly Distribution</span>
+      <div class="flex-1 border-t border-gray-100"></div>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+      <canvas id="hourlyBox" height="200"></canvas>
+    </div>
+
+  </section>
+
+  <!-- Key findings expander -->
+  <details class="mt-8 border border-gray-200 rounded-lg">
+    <summary class="px-5 py-4 cursor-pointer text-xs uppercase tracking-widest text-gray-500 font-medium select-none flex items-center justify-between">
+      Key Findings
+      <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </summary>
+    <div class="px-5 pb-5 border-t border-gray-100 pt-4">
+      <ol class="list-decimal list-inside space-y-2 text-sm text-gray-600 leading-relaxed">
+        <li>Peak congestion occurs at 8 AM and 8 PM, coinciding with commute hours.</li>
+        <li>Weekend occupancy is 12–15% higher on average than weekdays across all zones.</li>
+        <li>Zones with more than 100 chargers maintain lower average occupancy, suggesting scale reduces congestion.</li>
+        <li>Fast-charger-only stations show higher average occupancy than slow-only stations.</li>
+        <li>The top 10 busiest zones account for approximately 30% of all congestion events.</li>
+        <li>Late-night hours (1–5 AM) show consistently low occupancy below 25% across all zones.</li>
+        <li>Month-over-month occupancy rose from September to November 2022, then plateaued.</li>
+        <li>Session duration is inversely correlated with occupancy: longer sessions correlate with lower turnover.</li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- Zone Comparison Section -->
+  <div class="border-t border-gray-200 mt-10 pt-8">
+    <p class="text-xs uppercase tracking-widest text-gray-400 mb-1">Zone Comparison</p>
+    <p class="text-xs text-gray-400 mb-6">Compare occupancy patterns between two zones</p>
+
+    <div class="flex items-end gap-4 mb-6">
+      <div>
+        <label class="text-xs text-gray-400 uppercase tracking-widest mb-1 block" for="zoneASelect">Zone A</label>
+        <select id="zoneASelect" class="border border-gray-200 rounded-md px-3 py-2 text-sm bg-white w-40 focus:outline-none focus:border-gray-900">
+          <option value="">Loading...</option>
+        </select>
+      </div>
+      <span class="text-gray-300 text-sm pb-2">vs</span>
+      <div>
+        <label class="text-xs text-gray-400 uppercase tracking-widest mb-1 block" for="zoneBSelect">Zone B</label>
+        <select id="zoneBSelect" class="border border-gray-200 rounded-md px-3 py-2 text-sm bg-white w-40 focus:outline-none focus:border-gray-900">
+          <option value="">Loading...</option>
+        </select>
+      </div>
+      <button id="compareBtn" class="bg-gray-900 text-white text-sm px-4 py-2 rounded-md hover:bg-gray-700 ml-2">Compare</button>
+    </div>
+
+    <!-- Stats comparison (hidden by default) -->
+    <div id="comparisonStats" class="hidden">
+      <div class="grid grid-cols-2 gap-6 mb-6 mt-2">
+        <div id="zoneACard" class="bg-gray-50 border border-gray-200 rounded-lg p-5"></div>
+        <div id="zoneBCard" class="bg-gray-50 border border-gray-200 rounded-lg p-5"></div>
+      </div>
+    </div>
+
+    <!-- Charts comparison (hidden by default) -->
+    <div id="comparisonCharts" class="hidden">
+      <div class="grid grid-cols-2 gap-6">
+        <div class="bg-white border border-gray-200 rounded-lg p-5">
+          <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Hourly Pattern Comparison</p>
+          <canvas id="comparisonHourlyChart" height="120"></canvas>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-lg p-5">
+          <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Day of Week Pattern</p>
+          <canvas id="comparisonDailyChart" height="120"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+  // Tab switching
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanels = {
+    trends:   document.getElementById('tab-trends'),
+    zones:    document.getElementById('tab-zones'),
+    chargers: document.getElementById('tab-chargers'),
+    time:     document.getElementById('tab-time'),
+  };
+
+  let zoneMapInit = false;
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+
+      // Update button styles
+      tabBtns.forEach(b => {
+        b.classList.remove('text-gray-900', 'font-medium', 'border-gray-900');
+        b.classList.add('text-gray-400', 'border-transparent');
+      });
+      btn.classList.remove('text-gray-400', 'border-transparent');
+      btn.classList.add('text-gray-900', 'font-medium', 'border-gray-900');
+
+      // Show/hide panels
+      Object.keys(tabPanels).forEach(k => {
+        tabPanels[k].classList.toggle('hidden', k !== target);
+      });
+
+      // Lazy-init zone map when that tab is first opened
+      if (target === 'zones' && !zoneMapInit) {
+        zoneMapInit = true;
+        if (typeof initZoneMap === 'function') initZoneMap();
+      }
+    });
+  });
+</script>
+{% endblock %}

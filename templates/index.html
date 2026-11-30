@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-6 max-w-6xl mx-auto">
+
+  <!-- Header -->
+  <p class="text-xs tracking-widest text-gray-400 uppercase mb-2">MINI PROJECT — AIML SEM 5</p>
+  <h1 style="font-size:2rem; font-weight:700; letter-spacing:-0.03em; color:#0A0A0A; line-height:1.2; margin-bottom:4px;">ChargeMap AI</h1>
+  <p class="text-gray-500 text-sm mb-6">EV Charging Congestion and Availability Intelligence</p>
+  <hr class="border-t border-gray-200 mb-6" />
+
+  <!-- KPI Cards -->
+  <div class="grid grid-cols-4 gap-4 mb-6">
+    <div class="bg-white border border-gray-200 rounded-lg p-6" style="border-top: 3px solid #111111">
+      <div class="text-3xl font-bold text-gray-900 mb-1" id="kpi-stations">1,682</div>
+      <div class="text-xs uppercase tracking-widest text-gray-400">Charging Stations</div>
+      <div class="flex items-center gap-1 mt-2">
+        <span class="text-xs text-green-600 font-medium">Shenzhen, China</span>
+      </div>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-lg p-6" style="border-top: 3px solid #374151">
+      <div class="text-3xl font-bold text-gray-900 mb-1" id="kpi-zones">263</div>
+      <div class="text-xs uppercase tracking-widest text-gray-400">Coverage Zones</div>
+      <div class="flex items-center gap-1 mt-2">
+        <span class="text-xs text-gray-400">Real-world dataset</span>
+      </div>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-lg p-6" style="border-top: 3px solid #6B7280">
+      <div class="text-3xl font-bold text-gray-900 mb-1">1.15M+</div>
+      <div class="text-xs uppercase tracking-widest text-gray-400">Data Points</div>
+      <div class="flex items-center gap-1 mt-2">
+        <span class="text-xs text-gray-400">Real-world dataset</span>
+      </div>
+    </div>
+    <div class="bg-white border border-gray-200 rounded-lg p-6" style="border-top: 3px solid #9CA3AF">
+      <div class="text-3xl font-bold text-gray-900 mb-1">6 Months</div>
+      <div class="text-xs uppercase tracking-widest text-gray-400">Time Period</div>
+      <div class="flex items-center gap-1 mt-2">
+        <span class="text-xs text-gray-400">Real-world dataset</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary stats row -->
+  <div class="flex items-center gap-8 py-4 border-y border-gray-100 mb-6">
+    <div>
+      <span class="text-xs text-gray-400 uppercase tracking-widest">Peak Congestion Hour</span>
+      <span class="text-sm font-semibold text-gray-900 ml-3" id="stat-peak-label">8:00 PM — 9:00 PM</span>
+    </div>
+    <div class="w-px h-4 bg-gray-200"></div>
+    <div>
+      <span class="text-xs text-gray-400 uppercase tracking-widest">Best Charging Window</span>
+      <span class="text-sm font-semibold text-gray-900 ml-3" id="stat-best-window">2:00 AM — 6:00 AM</span>
+    </div>
+    <div class="w-px h-4 bg-gray-200"></div>
+    <div>
+      <span class="text-xs text-gray-400 uppercase tracking-widest">Avg Session Duration</span>
+      <span class="text-sm font-semibold text-gray-900 ml-3" id="stat-avg-duration">42 minutes</span>
+    </div>
+  </div>
+
+  <!-- Charts row -->
+  <div class="grid grid-cols-2 gap-4 mb-6">
+
+    <!-- Availability donut -->
+    <div class="bg-white border border-gray-200 rounded-lg p-5">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-xs uppercase tracking-widest text-gray-400 font-medium">Station Availability</span>
+        <div class="flex-1 border-t border-gray-100"></div>
+      </div>
+      <div class="relative flex justify-center">
+        <canvas id="availabilityChart" height="140"></canvas>
+      </div>
+      <!-- Donut legend — Change 4 -->
+      <div class="flex justify-center gap-6 mt-4">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-green-600 inline-block"></span>
+          <span class="text-xs text-gray-500">Available</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#D97706"></span>
+          <span class="text-xs text-gray-500">Moderate</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>
+          <span class="text-xs text-gray-500">Congested</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hourly bar -->
+    <div class="bg-white border border-gray-200 rounded-lg p-5">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-xs uppercase tracking-widest text-gray-400 font-medium">Avg Congestion by Hour</span>
+        <div class="flex-1 border-t border-gray-100"></div>
+      </div>
+      <canvas id="hourlyChart" height="140"></canvas>
+    </div>
+
+  </div>
+
+  <!-- Recent data table -->
+  <div class="flex items-center gap-3 mb-3">
+    <span class="text-xs uppercase tracking-widest text-gray-400 font-medium">Recent Data</span>
+    <div class="flex-1 border-t border-gray-100"></div>
+    <span class="text-xs text-gray-400">Showing last 10 records</span>
+  </div>
+  <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-gray-50 border-b border-gray-200">
+        <tr>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase tracking-wider">Station</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase tracking-wider">Zone</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase tracking-wider">Chargers</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase tracking-wider">Occupancy</th>
+          <th class="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+        </tr>
+      </thead>
+      <tbody id="recent-table-body" class="divide-y divide-gray-100">
+        <tr>
+          <td colspan="5" class="py-6 px-4 text-center text-xs text-gray-300">Loading...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+  // Populate summary stats row and recent table from API
+  (async function () {
+    // Stats row
+    try {
+      const res = await fetch('/api/stats');
+      if (res.ok) {
+        const d = await res.json();
+        const peakEl   = document.getElementById('stat-peak-label');
+        const winEl    = document.getElementById('stat-best-window');
+        const durEl    = document.getElementById('stat-avg-duration');
+        if (peakEl && d.peak_hour_label)   peakEl.textContent   = d.peak_hour_label;
+        if (winEl  && d.best_window)       winEl.textContent    = d.best_window;
+        if (durEl  && d.avg_duration_label) durEl.textContent   = d.avg_duration_label;
+      }
+    } catch (_) {}
+
+    // Recent table
+    try {
+      const res = await fetch('/api/stations?hour=12&day=0');
+      if (!res.ok) throw new Error('API error');
+      const stations = await res.json();
+      const tbody = document.getElementById('recent-table-body');
+
+      const rows = stations.slice(-10).reverse();
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-6 px-4 text-center text-xs text-gray-300">No data</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(s => {
+        const badgeClass = {
+          available: 'text-green-700 bg-green-50 border border-green-200',
+          moderate:  'text-amber-700 bg-amber-50 border border-amber-200',
+          congested: 'text-red-700 bg-red-50 border border-red-200',
+        }[s.status] || '';
+        const label   = s.status.charAt(0).toUpperCase() + s.status.slice(1);
+        const occVal  = s.current_occupancy * 100;
+        const occPct  = occVal.toFixed(1) + '%';
+        const occColor = occVal < 33 ? 'text-green-700' : occVal < 66 ? 'text-amber-700' : 'text-red-700';
+        return `<tr class="hover:bg-gray-50">
+          <td class="py-3 px-4 font-mono text-xs text-gray-500">${s.station_id}</td>
+          <td class="py-3 px-4 text-gray-500">${s.TAZID}</td>
+          <td class="py-3 px-4 text-gray-500">${s.charge_count}</td>
+          <td class="py-3 px-4 font-medium ${occColor}">${occPct}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded text-xs ${badgeClass}">${label}</span>
+          </td>
+        </tr>`;
+      }).join('');
+    } catch (e) {
+      document.getElementById('recent-table-body').innerHTML =
+        '<tr><td colspan="5" class="py-6 px-4 text-center text-xs text-gray-300">Could not load data</td></tr>';
+    }
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,350 @@
+{
+    "project_title": "ChargeMap AI \u2014 EV Charging Congestion Intelligence",
+    "best_model_architecture": "DecisionTreeClassifier",
+    "tree_structure": {
+        "type": "split",
+        "feature_index": 6,
+        "threshold": 0.08993576017130621,
+        "left": {
+            "type": "split",
+            "feature_index": 8,
+            "threshold": 43.0,
+            "left": {
+                "type": "split",
+                "feature_index": 6,
+                "threshold": 0.030835117773019276,
+                "left": {
+                    "type": "split",
+                    "feature_index": 8,
+                    "threshold": 12.0,
+                    "left": {
+                        "type": "split",
+                        "feature_index": 6,
+                        "threshold": 0.008993576017130618,
+                        "left": {
+                            "type": "leaf",
+                            "value": 0
+                        },
+                        "right": {
+                            "type": "leaf",
+                            "value": 1
+                        }
+                    },
+                    "right": {
+                        "type": "split",
+                        "feature_index": 5,
+                        "threshold": 0.09019520004853517,
+                        "left": {
+                            "type": "leaf",
+                            "value": 0
+                        },
+                        "right": {
+                            "type": "leaf",
+                            "value": 0
+                        }
+                    }
+                },
+                "right": {
+                    "type": "split",
+                    "feature_index": 4,
+                    "threshold": 0.058823529411764705,
+                    "left": {
+                        "type": "split",
+                        "feature_index": 6,
+                        "threshold": 0.056531049250535335,
+                        "left": {
+                            "type": "leaf",
+                            "value": 1
+                        },
+                        "right": {
+                            "type": "leaf",
+                            "value": 1
+                        }
+                    },
+                    "right": {
+                        "type": "split",
+                        "feature_index": 6,
+                        "threshold": 0.05653104925053534,
+                        "left": {
+                            "type": "leaf",
+                            "value": 0
+                        },
+                        "right": {
+                            "type": "leaf",
+                            "value": 1
+                        }
+                    }
+                }
+            },
+            "right": {
+                "type": "split",
+                "feature_index": 6,
+                "threshold": 0.06852248394004283,
+                "left": {
+                    "type": "split",
+                    "feature_index": 7,
+                    "threshold": 10.0,
+                    "left": {
+                        "type": "split",
+                        "feature_index": 5,
+                        "threshold": 0.004441252158716761,
+                        "left": {
+                            "type": "leaf",
+                            "value": 0
+                        },
+                        "right": {
+                            "type": "leaf",
+                            "value": 0
+                        }
+                    },
+                    "right": {
+                        "type": "split",
+                        "feature_index": 4,
+                        "threshold": 0.14027149321266968,
+                        "left": {
+                            "type": "leaf",
+                            "value": 0
+                        },
+                        "right": {
+                            "type": "leaf",
+                            "value": 0
+                        }
+                    }
+                },
+                "right": {
+                    "type": "split",
+                    "feature_index": 4,
+                    "threshold": 0.10180995475113122,
+                    "left": {
+                        "type": "split",
+                        "feature_index": 4,
+                        "threshold": 0.09954751131221719,
+                        "left": {
+                            "type": "leaf",
+                            "value": 1
+                        },
+                        "right": {
+                            "type": "leaf",
+                            "value": 1
+                        }
+                    },
+                    "right": {
+                        "type": "split",
+                        "feature_index": 8,
+                        "threshold": 114.0,
+                        "left": {
+                            "type": "leaf",
+                            "value": 0
+                        },
+                        "right": {
+                            "type": "leaf",
+                            "value": 0
+                        }
+                    }
+                }
+            }
+        },
+        "right": {
+            "type": "split",
+            "feature_index": 8,
+            "threshold": 115.0,
+            "left": {
+                "type": "split",
+                "feature_index": 4,
+                "threshold": 0.07239819004524888,
+                "left": {
+                    "type": "split",
+                    "feature_index": 4,
+                    "threshold": 0.06561085972850679,
+                    "left": {
+                        "type": "leaf",
+                        "value": 2
+                    },
+                    "right": {
+                        "type": "split",
+                        "feature_index": 6,
+                        "threshold": 0.1097216274089936,
+                        "left": {
+                            "type": "leaf",
+                            "value": 1
+                        },
+                        "right": {
+                            "type": "leaf",
+                            "value": 2
+                        }
+                    }
+                },
+                "right": {
+                    "type": "split",
+                    "feature_index": 6,
+                    "threshold": 0.1421841541755889,
+                    "left": {
+                        "type": "split",
+                        "feature_index": 4,
+                        "threshold": 0.19683257918552036,
+                        "left": {
+                            "type": "leaf",
+                            "value": 1
+                        },
+                        "right": {
+                            "type": "leaf",
+                            "value": 0
+                        }
+                    },
+                    "right": {
+                        "type": "split",
+                        "feature_index": 6,
+                        "threshold": 0.23110431324564096,
+                        "left": {
+                            "type": "leaf",
+                            "value": 1
+                        },
+                        "right": {
+                            "type": "leaf",
+                            "value": 1
+                        }
+                    }
+                }
+            },
+            "right": {
+                "type": "split",
+                "feature_index": 6,
+                "threshold": 0.22783725910064243,
+                "left": {
+                    "type": "split",
+                    "feature_index": 7,
+                    "threshold": 8.0,
+                    "left": {
+                        "type": "split",
+                        "feature_index": 6,
+                        "threshold": 0.18810645457326405,
+                        "left": {
+                            "type": "leaf",
+                            "value": 0
+                        },
+                        "right": {
+                            "type": "leaf",
+                            "value": 0
+                        }
+                    },
+                    "right": {
+                        "type": "split",
+                        "feature_index": 0,
+                        "threshold": 0.34782608695652173,
+                        "left": {
+                            "type": "leaf",
+                            "value": 1
+                        },
+                        "right": {
+                            "type": "leaf",
+                            "value": 0
+                        }
+                    }
+                },
+                "right": {
+                    "type": "split",
+                    "feature_index": 8,
+                    "threshold": 186.0,
+                    "left": {
+                        "type": "split",
+                        "feature_index": 6,
+                        "threshold": 0.4579871520342613,
+                        "left": {
+                            "type": "leaf",
+                            "value": 1
+                        },
+                        "right": {
+                            "type": "leaf",
+                            "value": 2
+                        }
+                    },
+                    "right": {
+                        "type": "split",
+                        "feature_index": 6,
+                        "threshold": 0.3237687366167024,
+                        "left": {
+                            "type": "leaf",
+                            "value": 0
+                        },
+                        "right": {
+                            "type": "leaf",
+                            "value": 1
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "logistic_weights": [
+        [
+            0.04672744279056888,
+            0.1616399910330235,
+            -0.016148834221295632,
+            0.0343418328927693,
+            -0.017743985307350885,
+            0.0006297821902879511,
+            -0.04196788548814082,
+            -0.13281561812713708,
+            0.03333203401789299,
+            0.43194146525165555
+        ],
+        [
+            -0.11165512840483227,
+            -0.1559619563623575,
+            -0.07390204881536969,
+            -0.10488202425548473,
+            0.024574504134032622,
+            0.0005292984999012502,
+            0.0126305315851213,
+            0.11495670441126131,
+            -0.004815877693611803,
+            -0.20785469896935918
+        ],
+        [
+            -0.1100375359430643,
+            -0.09056850011357656,
+            -0.12396651552464542,
+            -0.1132390483059779,
+            -0.004684083172596394,
+            0.0009094174988681208,
+            0.023000816101293363,
+            0.018944258811914805,
+            -0.00036670261293464575,
+            -0.037820906659612595
+        ]
+    ],
+    "normalization_bounds": {
+        "hour": {
+            "min": 0.0,
+            "max": 23.0
+        },
+        "charge_count": {
+            "min": 4.0,
+            "max": 446.0
+        },
+        "area": {
+            "min": 387839.4781,
+            "max": 49933877.0
+        },
+        "avg_duration": {
+            "min": 0.0,
+            "max": 194.5833333333333
+        }
+    },
+    "class_mapping": {
+        "0": "Available",
+        "1": "Moderate",
+        "2": "Congested"
+    },
+    "feature_order": [
+        "hour_norm",
+        "day_of_week",
+        "month",
+        "is_weekend",
+        "charge_count_norm",
+        "area_norm",
+        "avg_duration_norm",
+        "fast_count",
+        "slow_count"
+    ]
+}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-8 max-w-4xl mx-auto">
+
+  <!-- Header -->
+  <h1
+    style="font-size:1.5rem; font-weight:700; letter-spacing:-0.03em; color:#0A0A0A; line-height:1.2; margin-bottom:4px;">
+    About This Project</h1>
+  <p class="text-gray-500 text-sm mb-6">Overview, model benchmarks, limitations, and roadmap</p>
+  <hr class="border-t border-gray-200 mb-8" />
+
+  <div class="space-y-6">
+
+    <!-- Section 1: Project -->
+    <section class="bg-white border border-gray-200 rounded-lg p-6">
+      <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Project</p>
+      <dl class="divide-y divide-gray-100">
+        <div class="py-3 flex justify-between text-sm">
+          <dt class="text-gray-400">Name</dt>
+          <dd class="text-gray-900 font-medium text-right">ChargeMap AI</dd>
+        </div>
+        <div class="py-3 flex justify-between text-sm">
+          <dt class="text-gray-400">Domain</dt>
+          <dd class="text-gray-900 font-medium text-right">EV Infrastructure</dd>
+        </div>
+        <div class="py-3 flex justify-between text-sm">
+          <dt class="text-gray-400">Dataset</dt>
+          <dd class="text-gray-900 font-medium text-right">UrbanEV</dd>
+        </div>
+        <div class="py-3 flex justify-between text-sm">
+          <dt class="text-gray-400">Period</dt>
+          <dd class="text-gray-900 font-medium text-right">Sep 2022 — Feb 2023</dd>
+        </div>
+        <div class="py-3 flex justify-between text-sm">
+          <dt class="text-gray-400">Stations</dt>
+          <dd class="text-gray-900 font-medium text-right">1,682</dd>
+        </div>
+        <div class="py-3 flex justify-between text-sm">
+          <dt class="text-gray-400">Zones</dt>
+          <dd class="text-gray-900 font-medium text-right">263</dd>
+        </div>
+        <div class="py-3 flex justify-between text-sm">
+          <dt class="text-gray-400">Framework</dt>
+          <dd class="text-gray-900 font-medium text-right">Flask + Streamlit</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Section 2: Model Performance -->
+    <section class="bg-white border border-gray-200 rounded-lg p-6">
+      <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Model Performance</p>
+      <table class="w-full text-sm">
+        <thead class="border-b border-gray-200">
+          <tr>
+            <th class="text-left pb-2 text-xs text-gray-400 uppercase font-normal">Model</th>
+            <th class="text-right pb-2 text-xs text-gray-400 uppercase font-normal">Acc</th>
+            <th class="text-right pb-2 text-xs text-gray-400 uppercase font-normal">Prec</th>
+            <th class="text-right pb-2 text-xs text-gray-400 uppercase font-normal">F1</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          <tr class="border-l-4 border-gray-900">
+            <td class="pl-3 py-3 font-medium text-gray-900">Decision Tree (depth=10)</td>
+            <td class="py-3 text-right text-gray-700">85.67%</td>
+            <td class="py-3 text-right text-gray-700">83.29%</td>
+            <td class="py-3 text-right text-gray-700">51.23%</td>
+          </tr>
+          <tr>
+            <td class="py-3 text-gray-600">Logistic Reg. (OvR)</td>
+            <td class="py-3 text-right text-gray-500">72.15%</td>
+            <td class="py-3 text-right text-gray-500">24.05%</td>
+            <td class="py-3 text-right text-gray-500">27.94%</td>
+          </tr>
+          <tr>
+            <td class="py-3 text-gray-600">KNN (K=11)</td>
+            <td class="py-3 text-right text-gray-500">75.36%</td>
+            <td class="py-3 text-right text-gray-500">59.08%</td>
+            <td class="py-3 text-right text-gray-500">49.41%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section 3: Limitations -->
+    <section class="bg-white border border-gray-200 rounded-lg p-6">
+      <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Limitations</p>
+      <p class="text-sm text-gray-600 leading-relaxed">
+        Models are trained on zone-level aggregates rather than individual station readings,
+        which limits per-station precision. KNN inference is slower on large training sets due
+        to the from-scratch distance computation. The dataset covers one city and one six-month
+        window, so generalisation to other cities or seasons is not validated. Class imbalance
+        (most zones are "Available") may reduce recall on the Congested class.
+      </p>
+    </section>
+
+    <!-- Section 4: Future Work -->
+    <section class="bg-white border border-gray-200 rounded-lg p-6">
+      <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Future Work</p>
+      <ol class="list-decimal list-inside space-y-2 text-sm text-gray-600">
+        <li>Add real-time occupancy ingestion via public EV APIs.</li>
+        <li>Train on individual station readings instead of zone aggregates.</li>
+        <li>Implement random forest from scratch for improved accuracy.</li>
+        <li>Add route-aware recommendations using road network distance.</li>
+        <li>Extend coverage to multiple cities for generalisation.</li>
+        <li>Build a time-series forecasting component (LSTM or ARIMA).</li>
+      </ol>
+    </section>
+
+  </div>
+
+</div>
+{% endblock %}

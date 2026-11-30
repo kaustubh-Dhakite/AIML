@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-8 max-w-6xl mx-auto">
+
+  <!-- Header -->
+  <h1 style="font-size:1.5rem; font-weight:700; letter-spacing:-0.03em; color:#0A0A0A; line-height:1.2; margin-bottom:4px;">Congestion Predictor</h1>
+  <p class="text-gray-500 text-sm mb-6">Estimate station availability for given parameters</p>
+  <hr class="border-t border-gray-200 mb-8" />
+
+  {% if not models_ready %}
+  <div class="border border-gray-200 rounded-lg p-6 mb-8 bg-gray-50">
+    <p class="text-sm text-gray-600">
+      Model files are not found. Run
+      <code class="font-mono text-xs bg-white border border-gray-200 px-1.5 py-0.5 rounded">ChargeMap_AI_EV_Congestion_Intelligence.ipynb</code>
+      top-to-bottom to generate the <code class="font-mono text-xs bg-white border border-gray-200 px-1.5 py-0.5 rounded">model/</code>
+      folder, then refresh this page.
+    </p>
+  </div>
+  {% endif %}
+
+  <!-- Two-column layout -->
+  <div class="grid grid-cols-2 gap-8 mb-8">
+
+    <!-- LEFT — input panel -->
+    <div class="bg-white border border-gray-200 rounded-lg p-6">
+      <form id="predict-form" novalidate>
+
+        <!-- Time parameters -->
+        <p class="text-xs uppercase tracking-widest text-gray-400 mb-4">Time Parameters</p>
+
+        <div class="mb-4">
+          <label class="text-xs text-gray-500 mb-1 block" for="p-hour">Hour of Day</label>
+          <select id="p-hour" name="hour"
+                  class="w-full border border-gray-200 rounded-md px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:ring-1 focus:ring-gray-900">
+            <option value="0">00:00</option><option value="1">01:00</option>
+            <option value="2">02:00</option><option value="3">03:00</option>
+            <option value="4">04:00</option><option value="5">05:00</option>
+            <option value="6">06:00</option><option value="7">07:00</option>
+            <option value="8" selected>08:00</option><option value="9">09:00</option>
+            <option value="10">10:00</option><option value="11">11:00</option>
+            <option value="12">12:00</option><option value="13">13:00</option>
+            <option value="14">14:00</option><option value="15">15:00</option>
+            <option value="16">16:00</option><option value="17">17:00</option>
+            <option value="18">18:00</option><option value="19">19:00</option>
+            <option value="20">20:00</option><option value="21">21:00</option>
+            <option value="22">22:00</option><option value="23">23:00</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div>
+            <label class="text-xs text-gray-500 mb-1 block" for="p-day">Day of Week</label>
+            <select id="p-day" name="day_of_week"
+                    class="w-full border border-gray-200 rounded-md px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:ring-1 focus:ring-gray-900">
+              <option value="0" selected>Monday</option>
+              <option value="1">Tuesday</option>
+              <option value="2">Wednesday</option>
+              <option value="3">Thursday</option>
+              <option value="4">Friday</option>
+              <option value="5">Saturday</option>
+              <option value="6">Sunday</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-gray-500 mb-1 block" for="p-month">Month</label>
+            <select id="p-month" name="month"
+                    class="w-full border border-gray-200 rounded-md px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:ring-1 focus:ring-gray-900">
+              <option value="1">January</option>
+              <option value="2">February</option>
+              <option value="3">March</option>
+              <option value="4">April</option>
+              <option value="5">May</option>
+              <option value="6">June</option>
+              <option value="7">July</option>
+              <option value="8">August</option>
+              <option value="9" selected>September</option>
+              <option value="10">October</option>
+              <option value="11">November</option>
+              <option value="12">December</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="weekendNotice" class="text-xs text-gray-400 -mt-2 mb-4"></p>
+
+        <div class="border-t border-gray-100 my-4"></div>
+
+        <!-- Station parameters -->
+        <p class="text-xs uppercase tracking-widest text-gray-400 mb-4">Station Parameters</p>
+
+        <div class="mb-4">
+          <label class="text-xs text-gray-500 mb-1 block" for="p-total">Total Chargers</label>
+          <input id="p-total" name="charge_count" type="number" min="1" max="500" value="40"
+                 class="w-full border border-gray-200 rounded-md px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:ring-1 focus:ring-gray-900" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div>
+            <label class="text-xs text-gray-500 mb-1 block" for="p-fast">Fast Chargers</label>
+            <input id="p-fast" name="fast_count" type="number" min="0" max="300" value="10"
+                   class="w-full border border-gray-200 rounded-md px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:ring-1 focus:ring-gray-900" />
+          </div>
+          <div>
+            <label class="text-xs text-gray-500 mb-1 block" for="p-slow">Slow Chargers</label>
+            <input id="p-slow" name="slow_count" type="number" readonly value="30"
+                   class="w-full border border-gray-200 rounded-md px-3 py-2 text-sm text-gray-400 bg-gray-50 cursor-not-allowed" />
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="text-xs text-gray-500 mb-1 block" for="p-area">Zone Area (sq meters)</label>
+          <input id="p-area" name="area" type="number" min="10000" max="10000000" value="1200000"
+                 class="w-full border border-gray-200 rounded-md px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:ring-1 focus:ring-gray-900" />
+        </div>
+
+        <div class="border-t border-gray-100 my-4"></div>
+
+        <!-- Charging behaviour -->
+        <p class="text-xs uppercase tracking-widest text-gray-400 mb-4">Charging Behaviour</p>
+
+        <div class="mb-4">
+          <div class="flex justify-between mb-1">
+            <label class="text-xs text-gray-500" for="p-duration">Expected Duration</label>
+            <span id="durationValue" class="text-xs text-gray-900 font-medium">45 min</span>
+          </div>
+          <input id="p-duration" name="avg_duration" type="range" min="5" max="180" value="45"
+                 class="w-full" />
+        </div>
+
+        <div class="mb-4">
+          <label class="text-xs text-gray-500 mb-1 block" for="p-model">Model</label>
+          <select id="p-model" name="model"
+                  class="w-full border border-gray-200 rounded-md px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:ring-1 focus:ring-gray-900">
+            <option value="Decision Tree" selected>Decision Tree</option>
+            <option value="Logistic Regression">Logistic Regression</option>
+            <option value="KNN">KNN</option>
+          </select>
+        </div>
+
+        <button type="submit" id="predict-btn"
+                class="mt-2 w-full bg-gray-900 text-white py-2.5 rounded-md text-sm font-medium hover:bg-gray-700 transition-colors">
+          Run Prediction
+        </button>
+
+      </form>
+    </div>
+
+    <!-- RIGHT — result panel -->
+    <div class="bg-white border border-gray-200 rounded-lg p-6" id="result-panel">
+      <div class="flex items-center justify-center h-full" id="result-placeholder">
+        <p class="text-gray-300 text-sm text-center leading-relaxed">
+          Enter parameters on the left<br>and run prediction
+        </p>
+      </div>
+
+      <!-- Result content (hidden until prediction) -->
+      <div id="result-content" class="hidden">
+
+        <!-- Status badge -->
+        <div id="result-badge" class="border rounded-lg p-6 text-center mb-5"></div>
+
+        <!-- Confidence -->
+        <div class="mb-4">
+          <div class="flex justify-between mb-1.5">
+            <span class="text-xs uppercase tracking-widest text-gray-400">Confidence</span>
+            <span id="confidence-pct" class="text-xs font-medium text-gray-900"></span>
+          </div>
+          <div class="bg-gray-100 rounded-full h-1.5">
+            <div id="confidence-bar" class="bg-gray-900 h-1.5 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Gauge chart canvas -->
+        <div class="mt-4 mb-4">
+          <canvas id="gaugeChart" height="160"></canvas>
+        </div>
+
+        <!-- Recommendation -->
+        <div id="result-rec" class="border-l-4 border-gray-900 bg-gray-50 p-4 rounded-r-md">
+          <p class="text-sm text-gray-600 italic"></p>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+
+  <!-- Batch prediction -->
+  <div class="border-t border-gray-200 pt-6">
+    <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Batch Prediction</p>
+    <p class="text-xs text-gray-400 mb-4">
+      Upload a CSV with columns:
+      <code class="font-mono bg-gray-50 border border-gray-200 px-1 py-0.5 rounded">hour, day_of_week, month, total_chargers, fast_chargers, avg_duration, area</code>
+    </p>
+
+    <!-- Upload area -->
+    <label for="batch-file"
+           class="block border border-dashed border-gray-300 rounded-lg p-6 text-center text-sm text-gray-400 cursor-pointer hover:border-gray-400 transition-colors mb-4">
+      <span id="upload-label">Click to select a CSV file</span>
+      <input type="file" id="batch-file" accept=".csv" />
+    </label>
+
+    <!-- Batch result table (hidden until upload) -->
+    <div id="batch-results" class="hidden">
+      <div class="bg-white border border-gray-200 rounded-lg overflow-hidden mb-4">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50 border-b border-gray-200">
+            <tr id="batch-thead"></tr>
+          </thead>
+          <tbody id="batch-tbody" class="divide-y divide-gray-100"></tbody>
+        </table>
+      </div>
+      <button id="download-btn"
+              class="border border-gray-900 text-gray-900 text-sm px-4 py-2 rounded-md hover:bg-gray-900 hover:text-white transition-colors">
+        Download predictions.csv
+      </button>
+    </div>
+  </div>
+
+  <!-- Peak Hour Forecast Section -->
+  <div class="border-t border-gray-200 my-8"></div>
+  <div class="mt-8">
+    <p class="text-xs uppercase tracking-widest text-gray-400 mb-1">Peak Hour Forecast</p>
+    <p class="text-xs text-gray-400 mb-4">
+      Select a zone to see predicted congestion across all 24 hours of the day
+    </p>
+
+    <div class="flex items-end gap-4 mb-4">
+      <div>
+        <label class="text-xs text-gray-400 uppercase tracking-widest mb-1 block" for="forecastZoneSelect">Select Zone</label>
+        <select id="forecastZoneSelect" class="border border-gray-200 rounded-md px-3 py-2 text-sm text-gray-900 bg-white focus:outline-none focus:border-gray-900 w-48">
+          <option value="">Loading zones...</option>
+        </select>
+      </div>
+      <button id="forecastBtn" class="bg-gray-900 text-white text-sm px-4 py-2 rounded-md hover:bg-gray-700">Generate Forecast</button>
+    </div>
+
+    <div class="bg-white border border-gray-200 rounded-lg p-6">
+      <div class="flex justify-between items-center mb-4">
+        <p id="forecastZoneLabel" class="text-sm font-medium text-gray-900">Zone — 24-Hour Congestion Forecast</p>
+        <div class="flex items-center gap-4 text-xs text-gray-400">
+          <span class="flex items-center gap-1"><span style="width:8px;height:8px;background:#16A34A;border-radius:2px;display:inline-block"></span>Available</span>
+          <span class="flex items-center gap-1"><span style="width:8px;height:8px;background:#D97706;border-radius:2px;display:inline-block"></span>Moderate</span>
+          <span class="flex items-center gap-1"><span style="width:8px;height:8px;background:#DC2626;border-radius:2px;display:inline-block"></span>Congested</span>
+        </div>
+      </div>
+      <canvas id="forecastChart" height="120"></canvas>
+      <div class="flex justify-between mt-4 pt-4 border-t border-gray-100">
+        <div class="text-center">
+          <p id="peakHour" class="text-sm font-semibold text-gray-900">—</p>
+          <p class="text-xs text-gray-400 mt-1">Peak Hour</p>
+        </div>
+        <div class="text-center">
+          <p id="bestWindow" class="text-sm font-semibold text-green-700">—</p>
+          <p class="text-xs text-gray-400 mt-1">Best Charging Window</p>
+        </div>
+        <div class="text-center">
+          <p id="avgOccupancy" class="text-sm font-semibold text-gray-900">—</p>
+          <p class="text-xs text-gray-400 mt-1">Daily Avg Occupancy</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+{% endblock %}
